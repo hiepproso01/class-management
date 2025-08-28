@@ -1,0 +1,251 @@
+#Version English
+
+# Class Management System
+
+A class management system with features:
+- Login via OTP sent to phone number or email
+- Real-time chat between students and instructors
+- Lesson and notification management
+- Edit personal profile information
+- Modern UI with React and Ant Design
+
+## Technologies Used
+
+- **Frontend:** React, TypeScript, Ant Design, socket.io-client
+- **Backend:** Node.js, Express, Firebase Firestore, socket.io
+- **Realtime:** socket.io
+- **Database:** Firestore
+
+## Installation
+
+### 1. Clone the project
+
+```bash
+git clone https://github.com/your-username/class-management.git
+cd class-management
+```
+
+### 2. Install backend dependencies
+
+```bash
+cd back-end
+npm install
+```
+
+- Configure your Firebase credentials in the `.env` file or directly in the code.
+
+### 3. Run the backend
+
+```bash
+node src/server.js
+```
+Default runs at `http://localhost:4000`
+
+### 4. Install frontend dependencies
+
+```bash
+cd ../front-end
+npm install
+```
+
+### 5. Run the frontend
+
+```bash
+npm start
+```
+Default runs at `http://localhost:3000`
+
+## Main Features
+
+### OTP Login
+
+- Enter your phone number or email to receive an OTP code.
+- Verify the OTP to log in to the system.
+
+### Real-time Chat
+
+- Students and instructors can chat directly.
+- Messages are stored and chat history is displayed.
+- Notifications appear when new messages arrive.
+
+### Profile Management
+
+- Click the avatar to open the menu, select "Profile" to edit your personal information.
+
+### Lesson Management
+
+- Instructors can create, edit, and delete lessons.
+- Students can view the list of lessons and their statuses.
+
+## Project Structure
+
+```
+class-management/
+  front-end/
+    src/
+      modules/
+        Components/
+        dashboard-student/
+        dashboard-instructor/
+      App.tsx
+  back-end/
+    src/
+      server.js
+  README.md
+```
+
+## Example Backend APIs
+
+- `POST /createAccessCode` — Send OTP
+- `POST /verifyAccessCode` — Verify OTP
+- `GET /users/:phoneNumber` — Get user info
+- `PUT /editProfile` — Update profile
+- `GET /messages` — Get chat history
+- `POST /messages` — Send message
+
+## Notes
+
+- Make sure Firestore has the collections: `users`, `messages`, `otps`.
+- Socket.io is used for real-time chat and notifications.
+- You must configure Firebase credentials correctly for the system to work.
+
+---
+
+**Author:**  
+- Thai Van Hiep
+
+## Note about OTP feature
+
+This project uses **Twilio** to send OTP codes via SMS.  
+However, due to regional restrictions, my Twilio account **cannot send real OTPs** to Vietnamese phone numbers.  
+Therefore, the OTP feature currently only works in **test mode** (the OTP will be displayed directly on the interface or console for
+
+
+
+
+
+
+
+
+
+#Version Vietnamese
+
+# Hệ Thống Quản Lý Lớp Học
+
+Một hệ thống quản lý lớp học với các tính năng:
+- Đăng nhập bằng OTP gửi qua số điện thoại hoặc email
+- Chat realtime giữa học sinh và giáo viên
+- Quản lý bài học, thông báo
+- Chỉnh sửa thông tin cá nhân (profile)
+- Giao diện hiện đại với React và Ant Design
+
+## Công nghệ sử dụng
+
+- **Frontend:** React, TypeScript, Ant Design, socket.io-client
+- **Backend:** Node.js, Express, Firebase Firestore, socket.io
+- **Realtime:** socket.io
+- **Database:** Firestore
+
+## Hướng dẫn chạy dự án
+
+### 1. Clone dự án
+
+```bash
+git clone https://github.com/your-username/class-management.git
+cd class-management
+```
+
+### 2. Cài đặt backend
+
+```bash
+cd back-end
+npm install
+```
+
+- Cấu hình thông tin Firebase trong file `.env` hoặc trực tiếp trong code.
+
+### 3. Chạy backend
+
+```bash
+node src/server.js
+```
+Mặc định chạy tại `http://localhost:4000`
+
+### 4. Cài đặt frontend
+
+```bash
+cd ../front-end
+npm install
+```
+
+### 5. Chạy frontend
+
+```bash
+npm start
+```
+Mặc định chạy tại `http://localhost:3000`
+
+## Tính năng chính
+
+### Đăng nhập OTP
+
+- Nhập số điện thoại hoặc email để nhận mã OTP.
+- Xác thực OTP để đăng nhập vào hệ thống.
+
+### Chat realtime
+
+- Học sinh và giáo viên có thể nhắn tin trực tiếp.
+- Tin nhắn được lưu trữ và hiển thị lịch sử.
+- Có thông báo khi có tin nhắn mới.
+
+### Quản lý profile
+
+- Nhấn vào avatar để mở menu, chọn "Profile" để chỉnh sửa thông tin cá nhân.
+
+### Quản lý bài học
+
+- Giáo viên có thể tạo, sửa, xóa bài học.
+- Học sinh xem danh sách bài học và trạng thái.
+
+## Cấu trúc thư mục
+
+```
+class-management/
+  front-end/
+    src/
+      modules/
+        Components/
+        dashboard-student/
+        dashboard-instructor/
+      App.tsx
+  back-end/
+    src/
+      server.js
+  README.md
+```
+
+## Một số API backend tiêu biểu
+
+- `POST /createAccessCode` — Gửi OTP
+- `POST /verifyAccessCode` — Xác thực OTP
+- `GET /users/:phoneNumber` — Lấy thông tin user
+- `PUT /editProfile` — Cập nhật profile
+- `GET /messages` — Lấy lịch sử chat
+- `POST /messages` — Gửi tin nhắn
+
+## Lưu ý
+
+- Đảm bảo Firestore đã tạo các collection: `users`, `messages`, `otps`.
+- Socket.io dùng cho chat realtime và thông báo.
+- Cần cấu hình đúng thông tin Firebase để hệ thống hoạt động.
+
+---
+
+**Tác giả:**  
+- Thái Văn Hiệp
+
+## Lưu ý về tính năng OTP
+
+Dự án sử dụng **Twilio** để gửi mã OTP qua SMS.  
+Tuy nhiên, do hạn chế vùng/quốc gia, tài khoản Twilio của tôi **không thể gửi OTP thực tế** đến số điện thoại Việt Nam.  
+Vì vậy, tính năng gửi OTP hiện chỉ hoạt động ở **chế độ test mode** (OTP sẽ hiển thị trực tiếp trên giao diện hoặc console để kiểm thử).
