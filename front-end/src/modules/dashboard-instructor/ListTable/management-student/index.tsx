@@ -25,19 +25,37 @@ const Wrapper = styled.div`
 const StudentsPage = () => {
   const [isCreateStudentModal, setIsCreateStudentModal] = useState<boolean>(false);
   const [students, setStudents] = useState<Student[]>([]);
-  const [searchPhone, setSearchPhone] = useState<string>("");
   const [openEdit, setOpenEdit] = useState(false);
   const [editStudent, setEditStudent] = useState<any>(null);
   const [deletePhone, setDeletePhone] = useState<string | null>(null);
   const [openConfirm, setOpenConfirm] = useState(false);
-
-  const handleSearch = (value: string) => {
-  setSearchPhone(value);
+  const handleSearch = async (value: string) => {
+  try {
+    if (!value) {
+      // Nếu không nhập gì, load lại toàn bộ danh sách
+      fetchStudents();
+      return;
+    }
+    const res = await fetch(`http://localhost:3000/student/${value}`);
+    const data = await res.json();
+    if (data.success) {
+      // API trả về 1 student, nên phải đưa vào mảng
+      const mapped = [{
+        key: data.student.id,
+        name: data.student.name,
+        email: data.student.email,
+        status: "Active" as "Active", 
+      }];
+      setStudents(mapped);
+    } else {
+      setStudents([]); // Không tìm thấy thì clear danh sách
+      message.error(data.error || "Student not found");
+    }
+  } catch (err) {
+    message.error("Failed to fetch students");
+  }
 };
 
-const filteredStudents = students.filter((student) =>
-  student.key.includes(searchPhone)
-);
 
   const fetchStudents = async () => {
     try {
@@ -211,7 +229,7 @@ const handleEditFinish = async (values: any) => {
         content="Bạn có chắc chắn muốn xoá học viên này?"
       />
       <Card>
-        <Table columns={columns}  dataSource={filteredStudents} pagination={false} />
+        <Table columns={columns}  dataSource={students} pagination={false} />
       </Card>
     </Wrapper>
   );

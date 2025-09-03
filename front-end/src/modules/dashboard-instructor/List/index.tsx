@@ -16,7 +16,7 @@ const ListLayout = () => {
     <Layout style={{ minHeight: "100vh" }}>
       <Sidebar />
       <Layout>
-        <AppHeader onLogout={handleLogout}  name={user.name}/> 
+        <AppHeader onLogout={handleLogout}  name={user.name} role={user.role}/> 
         <Content style={{ padding: 24, background: "#f5f5f5" }}>
           <Outlet />
         </Content>

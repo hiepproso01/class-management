@@ -27,12 +27,11 @@ interface Notification {
   createdAt: string;
 }
 
-const AppHeader = ({ onLogout}: { onLogout: () => void; name?: string }) => {
+const AppHeader = ({ onLogout}: { onLogout: () => void; name?: string; role?: "student" | "instructor" }) => {
   const [notifications, setNotifications] = useState<Notification[]>([]);
   const [hasNotification, setHasNotification] = useState(false);
   const [profileOpen, setProfileOpen] = useState(false);
   const [user, setUser] = useState<any>(JSON.parse(localStorage.getItem("user") || "{}"));
-
 
   useEffect(() => {
     socket.on("receive_message", (msg) => {
@@ -121,25 +120,25 @@ const AppHeader = ({ onLogout}: { onLogout: () => void; name?: string }) => {
     },
   ];
 
-  const avatarMenu = (
-    <Menu
-      items={[
+const avatarMenuItems: MenuProps["items"] = [
+  ...(user.role !== "student"
+    ? [
         {
           key: "profile",
           label: "Profile",
           icon: <UserOutlined />,
           onClick: () => setProfileOpen(true),
         },
-        {
-          key: "logout",
-          label: "Logout",
-          icon: <LogoutOutlined />,
-          onClick: onLogout,
-        },
-      ]}
-    />
-  );
-
+      ]
+    : []),
+  {
+    key: "logout",
+    label: "Logout",
+    icon: <LogoutOutlined />,
+    onClick: onLogout,
+  },
+];
+const avatarMenu = <Menu items={avatarMenuItems} />;
   return (
     <StyledHeader>
       <Dropdown
@@ -156,14 +155,18 @@ const AppHeader = ({ onLogout}: { onLogout: () => void; name?: string }) => {
         <Avatar size="large" icon={<UserOutlined />} style={{ cursor: "pointer" }} />
       </Dropdown>
       <span style={{ marginLeft: 8, fontWeight: 500 }}>{user.name}</span>
-      <Profile
+      {user.role === "student" && (
+          <Profile
         open={profileOpen}
         onClose={() => setProfileOpen(false)}
         user={user}
         onUpdate={handleUpdateProfile}
       />
+      )}
+    
     </StyledHeader>
   );
 };
+
 
 export default AppHeader;
